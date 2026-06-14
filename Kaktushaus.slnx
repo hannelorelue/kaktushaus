@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Kaktushaus.Application/Kaktushaus.Application.csproj" />
+    <Project Path="src/Kaktushaus.Domain/Kaktushaus.Domain.csproj" />
+    <Project Path="src/Kaktushaus.Infrastructure/Kaktushaus.Infrastructure.csproj" />
+    <Project Path="src/Kaktushaus/Kaktushaus.csproj" />
+  </Folder>
+</Solution>
