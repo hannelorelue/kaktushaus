@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Kaktushaus.Pages.IdentifyPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Kaktushaus.ViewModels"
+    xmlns:domain="clr-namespace:Kaktushaus.Domain.Models;assembly=Kaktushaus.Domain"
+    x:DataType="vm:IdentifyViewModel"
+    Title="Identify">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <!-- Photo preview -->
+            <Border StrokeShape="RoundRectangle 12" HeightRequest="260"
+                    BackgroundColor="{AppThemeBinding Light=#F0F0F0, Dark=#2A2A2A}">
+                <Grid>
+                    <Image Source="{Binding CapturedImage}" Aspect="AspectFill"
+                           IsVisible="{Binding HasPhoto}" />
+                    <Label Text="Take or pick a photo to identify your plant"
+                           HorizontalOptions="Center" VerticalOptions="Center"
+                           HorizontalTextAlignment="Center"
+                           IsVisible="{Binding HasNoPhoto}"
+                           TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                </Grid>
+            </Border>
+
+            <!-- Buttons -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Grid.Column="0" Text="Take Photo"
+                        Command="{Binding TakePhotoCommand}" />
+                <Button Grid.Column="1" Text="Pick from Library"
+                        Command="{Binding PickPhotoCommand}" />
+            </Grid>
+
+            <!-- Error -->
+            <Label Text="{Binding ErrorMessage}" TextColor="Red"
+                   IsVisible="{Binding HasError}" />
+
+            <!-- Loading -->
+            <ActivityIndicator IsRunning="{Binding IsIdentifying}"
+                               IsVisible="{Binding IsIdentifying}"
+                               HorizontalOptions="Center" />
+
+            <!-- Results -->
+            <CollectionView ItemsSource="{Binding Results}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="domain:IdentificationResult">
+                        <Border Margin="0,4" Padding="16" StrokeShape="RoundRectangle 10">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                    <Label Text="{Binding CommonName}" FontSize="15" FontAttributes="Bold" />
+                                    <Label Text="{Binding LatinName}" FontSize="13" FontAttributes="Italic"
+                                           TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                                    <Label FontSize="12">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="Match: " />
+                                                <Span Text="{Binding Score, StringFormat='{0:P0}'}" FontAttributes="Bold" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                </VerticalStackLayout>
+                                <Button Grid.Column="1" Text="Add"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SavePlantCommand}"
+                                        CommandParameter="{Binding .}"
+                                        VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

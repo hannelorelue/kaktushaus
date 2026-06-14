@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Kaktushaus.Pages.PlantDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Kaktushaus.ViewModels"
+    x:DataType="vm:PlantDetailViewModel"
+    Title="{Binding Plant.CommonName}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Delete" Command="{Binding DeleteCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="20">
+
+            <!-- Identity -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="{Binding Plant.CommonName}" FontSize="24" FontAttributes="Bold" />
+                <Label Text="{Binding Plant.LatinName}" FontSize="16" FontAttributes="Italic"
+                       TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+            </VerticalStackLayout>
+
+            <!-- Care schedule -->
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Care Schedule" FontSize="17" FontAttributes="Bold" />
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                    <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center">
+                        <Label Text="{Binding Plant.CareSchedule.WateringIntervalDays}"
+                               FontSize="28" FontAttributes="Bold" HorizontalOptions="Center" />
+                        <Label Text="days watering" FontSize="11" HorizontalOptions="Center"
+                               TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                        <Label Text="{Binding Plant.CareSchedule.FertilisingIntervalDays}"
+                               FontSize="28" FontAttributes="Bold" HorizontalOptions="Center" />
+                        <Label Text="days fertilising" FontSize="11" HorizontalOptions="Center"
+                               TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
+                        <Label Text="{Binding Plant.CareSchedule.RepottingIntervalMonths}"
+                               FontSize="28" FontAttributes="Bold" HorizontalOptions="Center" />
+                        <Label Text="months repotting" FontSize="11" HorizontalOptions="Center"
+                               TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </VerticalStackLayout>
+
+            <!-- Acquisition -->
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Acquisition" FontSize="17" FontAttributes="Bold" />
+                <Label FontSize="14">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Source: " />
+                            <Span Text="{Binding Plant.AcquisitionInfo.Source}" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+                <Label FontSize="14">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Acquired: " />
+                            <Span Text="{Binding Plant.AcquisitionInfo.AcquiredOn, StringFormat='{0:d}'}" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

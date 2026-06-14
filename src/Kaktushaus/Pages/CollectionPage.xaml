@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Kaktushaus.Pages.CollectionPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Kaktushaus.ViewModels"
+    xmlns:domain="clr-namespace:Kaktushaus.Domain.Models;assembly=Kaktushaus.Domain"
+    x:DataType="vm:CollectionViewModel"
+    Title="My Collection">
+
+    <Grid RowDefinitions="*">
+
+        <CollectionView
+            ItemsSource="{Binding Plants}"
+            SelectionMode="Single"
+            SelectionChangedCommand="{Binding OpenPlantCommand}"
+            SelectionChangedCommandParameter="{Binding SelectedItem, Source={RelativeSource Self}}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="domain:Plant">
+                    <Grid Padding="16,12" ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Grid.Column="0">
+                            <Label Text="{Binding CommonName}" FontSize="16" FontAttributes="Bold" />
+                            <Label Text="{Binding LatinName}" FontSize="13" FontAttributes="Italic"
+                                   TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="1" Text="›" FontSize="20" VerticalOptions="Center"
+                               TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.EmptyView>
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
+                    <Label Text="No plants yet" FontSize="16" HorizontalOptions="Center" />
+                    <Label Text="Use the Identify tab to add your first plant."
+                           FontSize="13" HorizontalOptions="Center"
+                           TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+        </CollectionView>
+
+        <ActivityIndicator
+            IsRunning="{Binding IsLoading}"
+            IsVisible="{Binding IsLoading}"
+            HorizontalOptions="Center"
+            VerticalOptions="Center" />
+
+    </Grid>
+</ContentPage>
