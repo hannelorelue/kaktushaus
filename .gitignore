@@ -5,6 +5,9 @@
 
 AGENTS.md
 
+# API keys
+src/Kaktushaus/Secrets.cs
+
 # dotenv files
 .env
 

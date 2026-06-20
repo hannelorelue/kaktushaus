@@ -9,4 +9,6 @@ public class Plant
     public AcquisitionInfo AcquisitionInfo { get; set; } = new();
     public List<PlantPhoto> Photos { get; set; } = [];
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+    public string? FirstPhotoPath => Photos.FirstOrDefault()?.FilePath;
 }

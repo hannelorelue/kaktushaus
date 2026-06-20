@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <!-- Tabs -->
+  <data name="TabCollection" xml:space="preserve"><value>Sammlung</value></data>
+  <data name="TabIdentify" xml:space="preserve"><value>Bestimmen</value></data>
+
+  <!-- CollectionPage -->
+  <data name="PageTitleCollection" xml:space="preserve"><value>Meine Sammlung</value></data>
+  <data name="NoPlantsTitle" xml:space="preserve"><value>Noch keine Pflanzen</value></data>
+  <data name="NoPlantsHint" xml:space="preserve"><value>Nutze den Tab „Bestimmen", um deine erste Pflanze hinzuzufügen.</value></data>
+
+  <!-- IdentifyPage -->
+  <data name="PageTitleIdentify" xml:space="preserve"><value>Bestimmen</value></data>
+  <data name="IdentifyPhotoHint" xml:space="preserve"><value>Mach ein Foto oder wähle eines aus, um deine Pflanze zu bestimmen</value></data>
+  <data name="TakePhoto" xml:space="preserve"><value>Foto aufnehmen</value></data>
+  <data name="PickFromLibrary" xml:space="preserve"><value>Aus Galerie wählen</value></data>
+  <data name="MatchLabel" xml:space="preserve"><value>Übereinstimmung: </value></data>
+  <data name="AddToCollection" xml:space="preserve"><value>Hinzufügen</value></data>
+  <data name="IdentificationFailed" xml:space="preserve"><value>Bestimmung fehlgeschlagen: {0}</value></data>
+
+  <!-- PlantDetailPage -->
+  <data name="Edit" xml:space="preserve"><value>Bearbeiten</value></data>
+  <data name="Delete" xml:space="preserve"><value>Löschen</value></data>
+  <data name="SectionCareSchedule" xml:space="preserve"><value>Pflegeplan</value></data>
+  <data name="DaysWatering" xml:space="preserve"><value>Tage gießen</value></data>
+  <data name="DaysFertilising" xml:space="preserve"><value>Tage düngen</value></data>
+  <data name="MonthsRepotting" xml:space="preserve"><value>Monate umtopfen</value></data>
+  <data name="SectionAcquisition" xml:space="preserve"><value>Erwerb</value></data>
+  <data name="SourceLabel" xml:space="preserve"><value>Quelle: </value></data>
+  <data name="AcquiredLabel" xml:space="preserve"><value>Erworben: </value></data>
+
+  <!-- EditPlantPage -->
+  <data name="Save" xml:space="preserve"><value>Speichern</value></data>
+  <data name="TitleAddPlant" xml:space="preserve"><value>Pflanze hinzufügen</value></data>
+  <data name="TitleEditPlant" xml:space="preserve"><value>Pflanze bearbeiten</value></data>
+  <data name="SectionIdentity" xml:space="preserve"><value>Identität</value></data>
+  <data name="PlaceholderCommonName" xml:space="preserve"><value>Allgemeiner Name</value></data>
+  <data name="PlaceholderLatinName" xml:space="preserve"><value>Lateinischer Name (optional)</value></data>
+  <data name="WateringInterval" xml:space="preserve"><value>Gießintervall (Tage)</value></data>
+  <data name="FertilisingInterval" xml:space="preserve"><value>Düngintervall (Tage)</value></data>
+  <data name="RepottingInterval" xml:space="preserve"><value>Umtopfintervall (Monate)</value></data>
+  <data name="PlaceholderNotes" xml:space="preserve"><value>Notizen (optional)</value></data>
+  <data name="DateAcquired" xml:space="preserve"><value>Erwerbsdatum</value></data>
+  <data name="PlaceholderSource" xml:space="preserve"><value>Quelle / Verkäufer (optional)</value></data>
+  <data name="PlaceholderPrice" xml:space="preserve"><value>Preis (optional)</value></data>
+  <data name="PlaceholderCurrency" xml:space="preserve"><value>Währung</value></data>
+  <data name="SectionPhotos" xml:space="preserve"><value>Fotos</value></data>
+  <data name="AddPhoto" xml:space="preserve"><value>+ Foto hinzufügen</value></data>
+
+  <!-- Dialogs -->
+  <data name="AddPhotoTitle" xml:space="preserve"><value>Foto hinzufügen</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="TakePhotoAction" xml:space="preserve"><value>Foto aufnehmen</value></data>
+  <data name="PickFromLibraryAction" xml:space="preserve"><value>Aus Galerie wählen</value></data>
+  <data name="RequiredTitle" xml:space="preserve"><value>Pflichtfeld</value></data>
+  <data name="PleaseEnterPlantName" xml:space="preserve"><value>Bitte gib einen Pflanzennamen ein.</value></data>
+  <data name="OK" xml:space="preserve"><value>OK</value></data>
+  <data name="DeletePlantTitle" xml:space="preserve"><value>Pflanze löschen</value></data>
+  <data name="DeleteConfirmation" xml:space="preserve"><value>{0} aus deiner Sammlung entfernen?</value></data>
+</root>

@@ -5,10 +5,15 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:vm="clr-namespace:Kaktushaus.ViewModels"
     xmlns:domain="clr-namespace:Kaktushaus.Domain.Models;assembly=Kaktushaus.Domain"
+    xmlns:strings="clr-namespace:Kaktushaus.Resources.Strings"
     x:DataType="vm:CollectionViewModel"
-    Title="My Collection">
+    Title="{x:Static strings:AppResources.PageTitleCollection}">
 
-    <Grid RowDefinitions="*">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="+" Command="{Binding AddPlantCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid>
 
         <CollectionView
             ItemsSource="{Binding Plants}"
@@ -17,21 +22,35 @@
             SelectionChangedCommandParameter="{Binding SelectedItem, Source={RelativeSource Self}}">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="domain:Plant">
-                    <Grid Padding="16,12" ColumnDefinitions="*,Auto">
-                        <VerticalStackLayout Grid.Column="0">
+                    <Grid Padding="16,8" ColumnDefinitions="64,*,Auto" ColumnSpacing="12">
+
+                        <Border Grid.Column="0"
+                                StrokeShape="RoundRectangle 8"
+                                HeightRequest="64" WidthRequest="64"
+                                BackgroundColor="{AppThemeBinding Light=#F0F0F0, Dark=#2A2A2A}"
+                                StrokeThickness="0">
+                            <Image Source="{Binding FirstPhotoPath}"
+                                   Aspect="AspectFill"
+                                   HeightRequest="64" WidthRequest="64" />
+                        </Border>
+
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
                             <Label Text="{Binding CommonName}" FontSize="16" FontAttributes="Bold" />
                             <Label Text="{Binding LatinName}" FontSize="13" FontAttributes="Italic"
                                    TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
                         </VerticalStackLayout>
-                        <Label Grid.Column="1" Text="›" FontSize="20" VerticalOptions="Center"
+
+                        <Label Grid.Column="2" Text="›" FontSize="20" VerticalOptions="Center"
                                TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+
                     </Grid>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
             <CollectionView.EmptyView>
                 <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
-                    <Label Text="No plants yet" FontSize="16" HorizontalOptions="Center" />
-                    <Label Text="Use the Identify tab to add your first plant."
+                    <Label Text="{x:Static strings:AppResources.NoPlantsTitle}"
+                           FontSize="16" HorizontalOptions="Center" />
+                    <Label Text="{x:Static strings:AppResources.NoPlantsHint}"
                            FontSize="13" HorizontalOptions="Center"
                            TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
                 </VerticalStackLayout>

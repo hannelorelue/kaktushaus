@@ -5,19 +5,19 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:vm="clr-namespace:Kaktushaus.ViewModels"
     xmlns:domain="clr-namespace:Kaktushaus.Domain.Models;assembly=Kaktushaus.Domain"
+    xmlns:strings="clr-namespace:Kaktushaus.Resources.Strings"
     x:DataType="vm:IdentifyViewModel"
-    Title="Identify">
+    Title="{x:Static strings:AppResources.PageTitleIdentify}">
 
     <ScrollView>
         <VerticalStackLayout Padding="16" Spacing="16">
 
-            <!-- Photo preview -->
             <Border StrokeShape="RoundRectangle 12" HeightRequest="260"
                     BackgroundColor="{AppThemeBinding Light=#F0F0F0, Dark=#2A2A2A}">
                 <Grid>
                     <Image Source="{Binding CapturedImage}" Aspect="AspectFill"
                            IsVisible="{Binding HasPhoto}" />
-                    <Label Text="Take or pick a photo to identify your plant"
+                    <Label Text="{x:Static strings:AppResources.IdentifyPhotoHint}"
                            HorizontalOptions="Center" VerticalOptions="Center"
                            HorizontalTextAlignment="Center"
                            IsVisible="{Binding HasNoPhoto}"
@@ -25,24 +25,20 @@
                 </Grid>
             </Border>
 
-            <!-- Buttons -->
             <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
-                <Button Grid.Column="0" Text="Take Photo"
+                <Button Grid.Column="0" Text="{x:Static strings:AppResources.TakePhoto}"
                         Command="{Binding TakePhotoCommand}" />
-                <Button Grid.Column="1" Text="Pick from Library"
+                <Button Grid.Column="1" Text="{x:Static strings:AppResources.PickFromLibrary}"
                         Command="{Binding PickPhotoCommand}" />
             </Grid>
 
-            <!-- Error -->
             <Label Text="{Binding ErrorMessage}" TextColor="Red"
                    IsVisible="{Binding HasError}" />
 
-            <!-- Loading -->
             <ActivityIndicator IsRunning="{Binding IsIdentifying}"
                                IsVisible="{Binding IsIdentifying}"
                                HorizontalOptions="Center" />
 
-            <!-- Results -->
             <CollectionView ItemsSource="{Binding Results}">
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="domain:IdentificationResult">
@@ -55,13 +51,14 @@
                                     <Label FontSize="12">
                                         <Label.FormattedText>
                                             <FormattedString>
-                                                <Span Text="Match: " />
+                                                <Span Text="{x:Static strings:AppResources.MatchLabel}" />
                                                 <Span Text="{Binding Score, StringFormat='{0:P0}'}" FontAttributes="Bold" />
                                             </FormattedString>
                                         </Label.FormattedText>
                                     </Label>
                                 </VerticalStackLayout>
-                                <Button Grid.Column="1" Text="Add"
+                                <Button Grid.Column="1"
+                                        Text="{x:Static strings:AppResources.AddToCollection}"
                                         Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SavePlantCommand}"
                                         CommandParameter="{Binding .}"
                                         VerticalOptions="Center" />

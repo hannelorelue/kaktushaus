@@ -38,4 +38,10 @@ public partial class CollectionViewModel(IPlantRepository repository) : Observab
             { "Plant", plant }
         });
     }
+
+    [RelayCommand]
+    private async Task AddPlantAsync()
+    {
+        await Shell.Current.GoToAsync(nameof(Pages.EditPlantPage));
+    }
 }

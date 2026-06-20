@@ -1,3 +1,4 @@
+using System.Globalization;
 using Kaktushaus.Application.Interfaces;
 using Kaktushaus.Application.UseCases;
 using Kaktushaus.Infrastructure.Persistence;
@@ -12,6 +13,9 @@ public static class MauiProgram
 {
     public static MauiApp CreateMauiApp()
     {
+        CultureInfo.DefaultThreadCurrentCulture = CultureInfo.CurrentCulture;
+        CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.CurrentUICulture;
+
         var builder = MauiApp.CreateBuilder();
         builder
             .UseMauiApp<App>()
@@ -24,24 +28,34 @@ public static class MauiProgram
         var services = builder.Services;
 
         // Infrastructure
-        services.AddHttpClient<IIdentificationService, PlantNetService>();
+        services.AddHttpClient("plantnet");
+        services.AddSingleton<IIdentificationService>(sp =>
+            new PlantNetService(
+                sp.GetRequiredService<IHttpClientFactory>().CreateClient("plantnet"),
+                Secrets.PlantNetApiKey));
         services.AddSingleton(_ => new DatabaseContext(
             Path.Combine(FileSystem.AppDataDirectory, "kaktushaus.db")));
         services.AddSingleton<IPlantRepository, PlantRepository>();
+#if DEBUG
+        services.AddTransient<DatabaseSeeder>();
+#endif
 
         // Use cases
         services.AddTransient<IdentifyPlantUseCase>();
         services.AddTransient<AddPlantUseCase>();
+        services.AddTransient<UpdatePlantUseCase>();
 
         // ViewModels
         services.AddTransient<CollectionViewModel>();
         services.AddTransient<IdentifyViewModel>();
         services.AddTransient<PlantDetailViewModel>();
+        services.AddTransient<EditPlantViewModel>();
 
         // Pages
         services.AddTransient<CollectionPage>();
         services.AddTransient<IdentifyPage>();
         services.AddTransient<PlantDetailPage>();
+        services.AddTransient<EditPlantPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();
