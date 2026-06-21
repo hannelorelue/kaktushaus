@@ -8,11 +8,43 @@
   <!-- Tabs -->
   <data name="TabCollection" xml:space="preserve"><value>Sammlung</value></data>
   <data name="TabIdentify" xml:space="preserve"><value>Bestimmen</value></data>
+  <data name="TabLocations" xml:space="preserve"><value>Standorte</value></data>
+
+  <!-- LocationsPage -->
+  <data name="PageTitleLocations" xml:space="preserve"><value>Standorte</value></data>
+  <data name="NoLocationsTitle" xml:space="preserve"><value>Noch keine Standorte</value></data>
+  <data name="NoLocationsHint" xml:space="preserve"><value>Tippe auf + um einen Standort hinzuzufügen.</value></data>
+  <data name="AddLocation" xml:space="preserve"><value>Standort hinzufügen</value></data>
+  <data name="AddLocationPrompt" xml:space="preserve"><value>Standortname</value></data>
+  <data name="RenameLocation" xml:space="preserve"><value>Umbenennen</value></data>
+  <data name="WaterAll" xml:space="preserve"><value>Alle gießen</value></data>
+  <data name="FertiliseAll" xml:space="preserve"><value>Alle düngen</value></data>
+  <data name="PlantsCount" xml:space="preserve"><value>{0} Pflanzen</value></data>
+  <data name="DeleteLocationTitle" xml:space="preserve"><value>Standort löschen</value></data>
+  <data name="DeleteLocationConfirmation" xml:space="preserve"><value>„{0}" löschen? Pflanzen verlieren ihren Standort.</value></data>
+
+  <!-- Care status -->
+  <data name="SectionCareStatus" xml:space="preserve"><value>Pflege</value></data>
+  <data name="WaterToday" xml:space="preserve"><value>Gießen</value></data>
+  <data name="FertiliseToday" xml:space="preserve"><value>Düngen</value></data>
+  <data name="RepotToday" xml:space="preserve"><value>Umtopfen</value></data>
+  <data name="LastWateredLabel" xml:space="preserve"><value>Zuletzt gegossen</value></data>
+  <data name="LastFertilisedLabel" xml:space="preserve"><value>Zuletzt gedüngt</value></data>
+  <data name="LastRepottedLabel" xml:space="preserve"><value>Zuletzt umgetopft</value></data>
+  <data name="NextLabel" xml:space="preserve"><value>Nächstes: </value></data>
+  <data name="NotRecorded" xml:space="preserve"><value>Nicht eingetragen</value></data>
+
+  <!-- EditPlantPage location -->
+  <data name="SectionLocation" xml:space="preserve"><value>Standort</value></data>
+  <data name="NoLocation" xml:space="preserve"><value>Kein Standort</value></data>
 
   <!-- CollectionPage -->
   <data name="PageTitleCollection" xml:space="preserve"><value>Meine Sammlung</value></data>
+  <data name="SearchPlaceholder" xml:space="preserve"><value>Sammlung durchsuchen…</value></data>
   <data name="NoPlantsTitle" xml:space="preserve"><value>Noch keine Pflanzen</value></data>
   <data name="NoPlantsHint" xml:space="preserve"><value>Nutze den Tab „Bestimmen", um deine erste Pflanze hinzuzufügen.</value></data>
+  <data name="NoResultsTitle" xml:space="preserve"><value>Keine Ergebnisse</value></data>
+  <data name="NoResultsHint" xml:space="preserve"><value>Versuche einen anderen Suchbegriff.</value></data>
 
   <!-- IdentifyPage -->
   <data name="PageTitleIdentify" xml:space="preserve"><value>Bestimmen</value></data>
@@ -34,12 +66,21 @@
   <data name="SourceLabel" xml:space="preserve"><value>Quelle: </value></data>
   <data name="AcquiredLabel" xml:space="preserve"><value>Erworben: </value></data>
 
+  <!-- WinterCare -->
+  <data name="SectionWinterCare" xml:space="preserve"><value>Überwinterung</value></data>
+  <data name="CanOverwinterOutdoors" xml:space="preserve"><value>Kann draußen überwintern</value></data>
+  <data name="WinterMinTemp" xml:space="preserve"><value>Mindesttemperatur (°C)</value></data>
+  <data name="PlaceholderWinterNotes" xml:space="preserve"><value>Hinweise zur Überwinterung (optional)</value></data>
+  <data name="WinterOutdoorBadge" xml:space="preserve"><value>Winterhart — kann draußen bleiben</value></data>
+  <data name="WinterIndoorBadge" xml:space="preserve"><value>Kühl &amp; trocken drinnen</value></data>
+  <data name="WinterMinTempLabel" xml:space="preserve"><value>Mindesttemperatur: </value></data>
+
   <!-- EditPlantPage -->
   <data name="Save" xml:space="preserve"><value>Speichern</value></data>
   <data name="TitleAddPlant" xml:space="preserve"><value>Pflanze hinzufügen</value></data>
   <data name="TitleEditPlant" xml:space="preserve"><value>Pflanze bearbeiten</value></data>
   <data name="SectionIdentity" xml:space="preserve"><value>Identität</value></data>
-  <data name="PlaceholderCommonName" xml:space="preserve"><value>Allgemeiner Name</value></data>
+  <data name="PlaceholderCommonName" xml:space="preserve"><value>Trivialname</value></data>
   <data name="PlaceholderLatinName" xml:space="preserve"><value>Lateinischer Name (optional)</value></data>
   <data name="WateringInterval" xml:space="preserve"><value>Gießintervall (Tage)</value></data>
   <data name="FertilisingInterval" xml:space="preserve"><value>Düngintervall (Tage)</value></data>

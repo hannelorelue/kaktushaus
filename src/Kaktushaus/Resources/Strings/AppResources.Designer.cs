@@ -28,10 +28,44 @@ namespace Kaktushaus.Resources.Strings
         public static string TabCollection => Get(nameof(TabCollection));
         public static string TabIdentify => Get(nameof(TabIdentify));
 
+        // Tabs (additional)
+        public static string TabLocations => Get(nameof(TabLocations));
+
+        // LocationsPage
+        public static string PageTitleLocations => Get(nameof(PageTitleLocations));
+        public static string NoLocationsTitle => Get(nameof(NoLocationsTitle));
+        public static string NoLocationsHint => Get(nameof(NoLocationsHint));
+        public static string AddLocation => Get(nameof(AddLocation));
+        public static string AddLocationPrompt => Get(nameof(AddLocationPrompt));
+        public static string RenameLocation => Get(nameof(RenameLocation));
+        public static string WaterAll => Get(nameof(WaterAll));
+        public static string FertiliseAll => Get(nameof(FertiliseAll));
+        public static string PlantsCount => Get(nameof(PlantsCount));
+        public static string DeleteLocationTitle => Get(nameof(DeleteLocationTitle));
+        public static string DeleteLocationConfirmation => Get(nameof(DeleteLocationConfirmation));
+
+        // Care status
+        public static string SectionCareStatus => Get(nameof(SectionCareStatus));
+        public static string WaterToday => Get(nameof(WaterToday));
+        public static string FertiliseToday => Get(nameof(FertiliseToday));
+        public static string RepotToday => Get(nameof(RepotToday));
+        public static string LastWateredLabel => Get(nameof(LastWateredLabel));
+        public static string LastFertilisedLabel => Get(nameof(LastFertilisedLabel));
+        public static string LastRepottedLabel => Get(nameof(LastRepottedLabel));
+        public static string NextLabel => Get(nameof(NextLabel));
+        public static string NotRecorded => Get(nameof(NotRecorded));
+
+        // EditPlantPage location
+        public static string SectionLocation => Get(nameof(SectionLocation));
+        public static string NoLocation => Get(nameof(NoLocation));
+
         // CollectionPage
         public static string PageTitleCollection => Get(nameof(PageTitleCollection));
+        public static string SearchPlaceholder => Get(nameof(SearchPlaceholder));
         public static string NoPlantsTitle => Get(nameof(NoPlantsTitle));
         public static string NoPlantsHint => Get(nameof(NoPlantsHint));
+        public static string NoResultsTitle => Get(nameof(NoResultsTitle));
+        public static string NoResultsHint => Get(nameof(NoResultsHint));
 
         // IdentifyPage
         public static string PageTitleIdentify => Get(nameof(PageTitleIdentify));
@@ -41,6 +75,15 @@ namespace Kaktushaus.Resources.Strings
         public static string MatchLabel => Get(nameof(MatchLabel));
         public static string AddToCollection => Get(nameof(AddToCollection));
         public static string IdentificationFailed => Get(nameof(IdentificationFailed));
+
+        // WinterCare
+        public static string SectionWinterCare => Get(nameof(SectionWinterCare));
+        public static string CanOverwinterOutdoors => Get(nameof(CanOverwinterOutdoors));
+        public static string WinterMinTemp => Get(nameof(WinterMinTemp));
+        public static string PlaceholderWinterNotes => Get(nameof(PlaceholderWinterNotes));
+        public static string WinterOutdoorBadge => Get(nameof(WinterOutdoorBadge));
+        public static string WinterIndoorBadge => Get(nameof(WinterIndoorBadge));
+        public static string WinterMinTempLabel => Get(nameof(WinterMinTempLabel));
 
         // PlantDetailPage
         public static string Edit => Get(nameof(Edit));

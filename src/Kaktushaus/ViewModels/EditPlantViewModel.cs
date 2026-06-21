@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Kaktushaus.Application.Interfaces;
 using Kaktushaus.Application.UseCases;
 using Kaktushaus.Domain.Models;
 using Kaktushaus.Resources.Strings;
@@ -7,8 +8,13 @@ using System.Collections.ObjectModel;
 
 namespace Kaktushaus.ViewModels;
 
+public record LocationOption(Guid? Id, string Name);
+
 [QueryProperty(nameof(Plant), "Plant")]
-public partial class EditPlantViewModel(AddPlantUseCase addUseCase, UpdatePlantUseCase updateUseCase) : ObservableObject
+public partial class EditPlantViewModel(
+    AddPlantUseCase addUseCase,
+    UpdatePlantUseCase updateUseCase,
+    ILocationRepository locationRepo) : ObservableObject
 {
     private Plant? _originalPlant;
 
@@ -25,12 +31,32 @@ public partial class EditPlantViewModel(AddPlantUseCase addUseCase, UpdatePlantU
     [ObservableProperty] private int _fertilisIntervalDays;
     [ObservableProperty] private int _repottingIntervalMonths;
     [ObservableProperty] private string? _careNotes;
+    [ObservableProperty] private bool _canOverwinterOutdoors;
+    [ObservableProperty] private string? _winterMinTemperature;
+    [ObservableProperty] private string? _winterCareNotes;
     [ObservableProperty] private DateTime _acquiredOn = DateTime.Today;
     [ObservableProperty] private string? _acquisitionSource;
     [ObservableProperty] private string? _price;
     [ObservableProperty] private string? _currency;
+    [ObservableProperty] private LocationOption? _selectedLocationOption;
 
     public ObservableCollection<PlantPhoto> Photos { get; } = [];
+    public ObservableCollection<LocationOption> LocationOptions { get; } = [];
+
+    [RelayCommand]
+    public async Task LoadLocationsAsync()
+    {
+        var locations = await locationRepo.GetAllAsync();
+        LocationOptions.Clear();
+        LocationOptions.Add(new LocationOption(null, AppResources.NoLocation));
+        foreach (var loc in locations)
+            LocationOptions.Add(new LocationOption(loc.Id, loc.Name));
+
+        // Restore selection
+        var currentId = _originalPlant?.LocationId ?? Plant?.LocationId;
+        SelectedLocationOption = LocationOptions.FirstOrDefault(o => o.Id == currentId)
+                                 ?? LocationOptions[0];
+    }
 
     partial void OnPlantChanged(Plant? value)
     {
@@ -43,6 +69,9 @@ public partial class EditPlantViewModel(AddPlantUseCase addUseCase, UpdatePlantU
         FertilisIntervalDays = value.CareSchedule.FertilisingIntervalDays;
         RepottingIntervalMonths = value.CareSchedule.RepottingIntervalMonths;
         CareNotes = value.CareSchedule.Notes;
+        CanOverwinterOutdoors = value.WinterCare.CanOverwinterOutdoors;
+        WinterMinTemperature = value.WinterCare.MinTemperatureCelsius?.ToString();
+        WinterCareNotes = value.WinterCare.Notes;
         AcquiredOn = value.AcquisitionInfo.AcquiredOn ?? DateTime.Today;
         AcquisitionSource = value.AcquisitionInfo.Source;
         Price = value.AcquisitionInfo.Price?.ToString();
@@ -94,12 +123,19 @@ public partial class EditPlantViewModel(AddPlantUseCase addUseCase, UpdatePlantU
 
         plant.CommonName = CommonName.Trim();
         plant.LatinName = LatinName.Trim();
+        plant.LocationId = SelectedLocationOption?.Id;
         plant.CareSchedule = new CareSchedule
         {
             WateringIntervalDays = WateringIntervalDays,
             FertilisingIntervalDays = FertilisIntervalDays,
             RepottingIntervalMonths = RepottingIntervalMonths,
             Notes = CareNotes,
+        };
+        plant.WinterCare = new WinterCare
+        {
+            CanOverwinterOutdoors = CanOverwinterOutdoors,
+            MinTemperatureCelsius = int.TryParse(WinterMinTemperature, out var t) ? t : null,
+            Notes = WinterCareNotes,
         };
         plant.AcquisitionInfo = new AcquisitionInfo
         {

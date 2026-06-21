@@ -13,16 +13,22 @@
         <ToolbarItem Text="+" Command="{Binding AddPlantCommand}" />
     </ContentPage.ToolbarItems>
 
-    <Grid>
+    <Grid RowDefinitions="Auto,*">
+
+        <SearchBar
+            Grid.Row="0"
+            Text="{Binding SearchText}"
+            Placeholder="{x:Static strings:AppResources.SearchPlaceholder}" />
 
         <CollectionView
-            ItemsSource="{Binding Plants}"
-            SelectionMode="Single"
-            SelectionChangedCommand="{Binding OpenPlantCommand}"
-            SelectionChangedCommandParameter="{Binding SelectedItem, Source={RelativeSource Self}}">
+            Grid.Row="1"
+            ItemsSource="{Binding FilteredPlants}">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="domain:Plant">
                     <Grid Padding="16,8" ColumnDefinitions="64,*,Auto" ColumnSpacing="12">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnPlantTapped" />
+                        </Grid.GestureRecognizers>
 
                         <Border Grid.Column="0"
                                 StrokeShape="RoundRectangle 8"
@@ -48,9 +54,9 @@
             </CollectionView.ItemTemplate>
             <CollectionView.EmptyView>
                 <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
-                    <Label Text="{x:Static strings:AppResources.NoPlantsTitle}"
+                    <Label Text="{Binding EmptyTitle}"
                            FontSize="16" HorizontalOptions="Center" />
-                    <Label Text="{x:Static strings:AppResources.NoPlantsHint}"
+                    <Label Text="{Binding EmptyHint}"
                            FontSize="13" HorizontalOptions="Center"
                            TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
                 </VerticalStackLayout>
@@ -58,6 +64,7 @@
         </CollectionView>
 
         <ActivityIndicator
+            Grid.Row="1"
             IsRunning="{Binding IsLoading}"
             IsVisible="{Binding IsLoading}"
             HorizontalOptions="Center"

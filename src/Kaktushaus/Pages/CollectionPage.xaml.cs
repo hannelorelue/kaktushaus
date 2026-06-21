@@ -1,3 +1,4 @@
+using Kaktushaus.Domain.Models;
 using Kaktushaus.ViewModels;
 
 namespace Kaktushaus.Pages;
@@ -17,5 +18,11 @@ public partial class CollectionPage : ContentPage
     {
         base.OnAppearing();
         await _vm.LoadCommand.ExecuteAsync(null);
+    }
+
+    private void OnPlantTapped(object sender, TappedEventArgs e)
+    {
+        if (sender is BindableObject { BindingContext: Plant plant })
+            _ = _vm.OpenPlantCommand.ExecuteAsync(plant);
     }
 }

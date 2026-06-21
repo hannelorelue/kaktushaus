@@ -14,6 +14,9 @@
         <Tab Title="{x:Static strings:AppResources.TabIdentify}" Icon="identify.svg">
             <ShellContent Route="identify" ContentTemplate="{DataTemplate pages:IdentifyPage}" />
         </Tab>
+        <Tab Title="{x:Static strings:AppResources.TabLocations}" Icon="locations.svg">
+            <ShellContent Route="locations" ContentTemplate="{DataTemplate pages:LocationsPage}" />
+        </Tab>
     </TabBar>
 
 </Shell>

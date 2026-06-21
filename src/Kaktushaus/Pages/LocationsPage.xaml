@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Kaktushaus.Pages.LocationsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Kaktushaus.ViewModels"
+    xmlns:strings="clr-namespace:Kaktushaus.Resources.Strings"
+    x:DataType="vm:LocationsViewModel"
+    Title="{x:Static strings:AppResources.PageTitleLocations}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="+" Command="{Binding AddLocationCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid>
+        <CollectionView ItemsSource="{Binding LocationCards}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:LocationCardVm">
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="{x:Static strings:AppResources.RenameLocation}"
+                                           BackgroundColor="{AppThemeBinding Light=#007AFF, Dark=#0A84FF}"
+                                           Command="{Binding RenameCommand}" />
+                                <SwipeItem Text="{x:Static strings:AppResources.Delete}"
+                                           BackgroundColor="{AppThemeBinding Light=#FF3B30, Dark=#FF453A}"
+                                           IsDestructive="True"
+                                           Command="{Binding DeleteCommand}" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <Border Margin="16,8" StrokeShape="RoundRectangle 12" Padding="16">
+                            <VerticalStackLayout Spacing="10">
+
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                        <Label Text="{Binding Name}" FontSize="17" FontAttributes="Bold" />
+                                        <Label Text="{Binding PlantCountText}" FontSize="13"
+                                               TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="1" Text="›" FontSize="20" VerticalOptions="Center"
+                                           TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}">
+                                        <Label.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding OpenCommand}" />
+                                        </Label.GestureRecognizers>
+                                    </Label>
+                                </Grid>
+
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                                    <Button Grid.Column="0"
+                                            Text="{x:Static strings:AppResources.WaterAll}"
+                                            Command="{Binding WaterAllCommand}" />
+                                    <Button Grid.Column="1"
+                                            Text="{x:Static strings:AppResources.FertiliseAll}"
+                                            Command="{Binding FertiliseAllCommand}" />
+                                </Grid>
+
+                            </VerticalStackLayout>
+                        </Border>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.EmptyView>
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
+                    <Label Text="{x:Static strings:AppResources.NoLocationsTitle}"
+                           FontSize="16" HorizontalOptions="Center" />
+                    <Label Text="{x:Static strings:AppResources.NoLocationsHint}"
+                           FontSize="13" HorizontalOptions="Center"
+                           TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+        </CollectionView>
+
+        <ActivityIndicator
+            IsRunning="{Binding IsLoading}"
+            IsVisible="{Binding IsLoading}"
+            HorizontalOptions="Center"
+            VerticalOptions="Center" />
+    </Grid>
+</ContentPage>

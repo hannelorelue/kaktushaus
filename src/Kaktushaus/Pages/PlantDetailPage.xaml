@@ -36,6 +36,59 @@
 
             <VerticalStackLayout Padding="16" Spacing="24">
 
+                <!-- Care status + log actions -->
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{x:Static strings:AppResources.SectionCareStatus}"
+                           FontSize="17" FontAttributes="Bold" />
+
+                    <!-- Log buttons -->
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                        <Button Grid.Column="0" Text="{x:Static strings:AppResources.WaterToday}"
+                                Command="{Binding LogWateringCommand}" FontSize="13" />
+                        <Button Grid.Column="1" Text="{x:Static strings:AppResources.FertiliseToday}"
+                                Command="{Binding LogFertilisingCommand}" FontSize="13" />
+                        <Button Grid.Column="2" Text="{x:Static strings:AppResources.RepotToday}"
+                                Command="{Binding LogRepottingCommand}" FontSize="13" />
+                    </Grid>
+
+                    <!-- Status grid -->
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                        <!-- Watering -->
+                        <VerticalStackLayout Grid.Column="0" Spacing="2" HorizontalOptions="Center">
+                            <Label Text="{x:Static strings:AppResources.LastWateredLabel}"
+                                   FontSize="10" HorizontalOptions="Center"
+                                   TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                            <Label Text="{Binding LastWateredText}"
+                                   FontSize="13" HorizontalOptions="Center" />
+                            <Label Text="{Binding NextWateringRange}"
+                                   FontSize="10" HorizontalOptions="Center"
+                                   TextColor="{Binding WateringColor}" />
+                        </VerticalStackLayout>
+                        <!-- Fertilising -->
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" HorizontalOptions="Center">
+                            <Label Text="{x:Static strings:AppResources.LastFertilisedLabel}"
+                                   FontSize="10" HorizontalOptions="Center"
+                                   TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                            <Label Text="{Binding LastFertilisedText}"
+                                   FontSize="13" HorizontalOptions="Center" />
+                            <Label Text="{Binding NextFertilisingRange}"
+                                   FontSize="10" HorizontalOptions="Center"
+                                   TextColor="{Binding FertilisingColor}" />
+                        </VerticalStackLayout>
+                        <!-- Repotting -->
+                        <VerticalStackLayout Grid.Column="2" Spacing="2" HorizontalOptions="Center">
+                            <Label Text="{x:Static strings:AppResources.LastRepottedLabel}"
+                                   FontSize="10" HorizontalOptions="Center"
+                                   TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                            <Label Text="{Binding LastRepottedText}"
+                                   FontSize="13" HorizontalOptions="Center" />
+                            <Label Text="{Binding NextRepottingRange}"
+                                   FontSize="10" HorizontalOptions="Center"
+                                   TextColor="{Binding RepottingColor}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+
                 <VerticalStackLayout Spacing="12">
                     <Label Text="{x:Static strings:AppResources.SectionCareSchedule}"
                            FontSize="17" FontAttributes="Bold" />
@@ -62,6 +115,20 @@
                                    TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
                         </VerticalStackLayout>
                     </Grid>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{x:Static strings:AppResources.SectionWinterCare}"
+                           FontSize="17" FontAttributes="Bold" />
+                    <Label Text="{Binding WinterLocationText}" FontSize="14" />
+                    <Label FontSize="14">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="{x:Static strings:AppResources.WinterMinTempLabel}" />
+                                <Span Text="{Binding Plant.WinterCare.MinTemperatureCelsius, StringFormat='{0} °C'}" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
                 </VerticalStackLayout>
 
                 <VerticalStackLayout Spacing="8">

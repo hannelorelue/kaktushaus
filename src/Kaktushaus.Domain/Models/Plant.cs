@@ -5,7 +5,9 @@ public class Plant
     public Guid Id { get; set; } = Guid.NewGuid();
     public string CommonName { get; set; } = string.Empty;
     public string LatinName { get; set; } = string.Empty;
+    public Guid? LocationId { get; set; }
     public CareSchedule CareSchedule { get; set; } = new();
+    public WinterCare WinterCare { get; set; } = new();
     public AcquisitionInfo AcquisitionInfo { get; set; } = new();
     public List<PlantPhoto> Photos { get; set; } = [];
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;

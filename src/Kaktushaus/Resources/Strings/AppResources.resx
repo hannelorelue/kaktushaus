@@ -8,11 +8,43 @@
   <!-- Tabs -->
   <data name="TabCollection" xml:space="preserve"><value>Collection</value></data>
   <data name="TabIdentify" xml:space="preserve"><value>Identify</value></data>
+  <data name="TabLocations" xml:space="preserve"><value>Locations</value></data>
+
+  <!-- LocationsPage -->
+  <data name="PageTitleLocations" xml:space="preserve"><value>Locations</value></data>
+  <data name="NoLocationsTitle" xml:space="preserve"><value>No locations yet</value></data>
+  <data name="NoLocationsHint" xml:space="preserve"><value>Tap + to add a location and group plants together.</value></data>
+  <data name="AddLocation" xml:space="preserve"><value>Add location</value></data>
+  <data name="AddLocationPrompt" xml:space="preserve"><value>Location name</value></data>
+  <data name="RenameLocation" xml:space="preserve"><value>Rename</value></data>
+  <data name="WaterAll" xml:space="preserve"><value>Water all</value></data>
+  <data name="FertiliseAll" xml:space="preserve"><value>Fertilise all</value></data>
+  <data name="PlantsCount" xml:space="preserve"><value>{0} plants</value></data>
+  <data name="DeleteLocationTitle" xml:space="preserve"><value>Delete location</value></data>
+  <data name="DeleteLocationConfirmation" xml:space="preserve"><value>Delete "{0}"? Plants will lose their assigned location.</value></data>
+
+  <!-- Care status (PlantDetailPage + LocationDetailPage) -->
+  <data name="SectionCareStatus" xml:space="preserve"><value>Care</value></data>
+  <data name="WaterToday" xml:space="preserve"><value>Water</value></data>
+  <data name="FertiliseToday" xml:space="preserve"><value>Fertilise</value></data>
+  <data name="RepotToday" xml:space="preserve"><value>Repot</value></data>
+  <data name="LastWateredLabel" xml:space="preserve"><value>Last watered</value></data>
+  <data name="LastFertilisedLabel" xml:space="preserve"><value>Last fertilised</value></data>
+  <data name="LastRepottedLabel" xml:space="preserve"><value>Last repotted</value></data>
+  <data name="NextLabel" xml:space="preserve"><value>Next: </value></data>
+  <data name="NotRecorded" xml:space="preserve"><value>Not recorded</value></data>
+
+  <!-- EditPlantPage location -->
+  <data name="SectionLocation" xml:space="preserve"><value>Location</value></data>
+  <data name="NoLocation" xml:space="preserve"><value>No location</value></data>
 
   <!-- CollectionPage -->
   <data name="PageTitleCollection" xml:space="preserve"><value>My Collection</value></data>
+  <data name="SearchPlaceholder" xml:space="preserve"><value>Search collection…</value></data>
   <data name="NoPlantsTitle" xml:space="preserve"><value>No plants yet</value></data>
   <data name="NoPlantsHint" xml:space="preserve"><value>Use the Identify tab to add your first plant.</value></data>
+  <data name="NoResultsTitle" xml:space="preserve"><value>No results</value></data>
+  <data name="NoResultsHint" xml:space="preserve"><value>Try a different search term.</value></data>
 
   <!-- IdentifyPage -->
   <data name="PageTitleIdentify" xml:space="preserve"><value>Identify</value></data>
@@ -33,6 +65,15 @@
   <data name="SectionAcquisition" xml:space="preserve"><value>Acquisition</value></data>
   <data name="SourceLabel" xml:space="preserve"><value>Source: </value></data>
   <data name="AcquiredLabel" xml:space="preserve"><value>Acquired: </value></data>
+
+  <!-- WinterCare -->
+  <data name="SectionWinterCare" xml:space="preserve"><value>Winter Care</value></data>
+  <data name="CanOverwinterOutdoors" xml:space="preserve"><value>Can overwinter outdoors</value></data>
+  <data name="WinterMinTemp" xml:space="preserve"><value>Min. temperature (°C)</value></data>
+  <data name="PlaceholderWinterNotes" xml:space="preserve"><value>Winter care notes (optional)</value></data>
+  <data name="WinterOutdoorBadge" xml:space="preserve"><value>Frost-tolerant — can stay outdoors</value></data>
+  <data name="WinterIndoorBadge" xml:space="preserve"><value>Cool &amp; dry indoors</value></data>
+  <data name="WinterMinTempLabel" xml:space="preserve"><value>Min. temperature: </value></data>
 
   <!-- EditPlantPage -->
   <data name="Save" xml:space="preserve"><value>Save</value></data>
