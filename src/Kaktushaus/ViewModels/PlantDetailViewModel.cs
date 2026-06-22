@@ -15,12 +15,47 @@ public partial class PlantDetailViewModel(
 {
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(WinterLocationText))]
+    [NotifyPropertyChangedFor(nameof(BloomTimeText))]
+    [NotifyPropertyChangedFor(nameof(BloomFrequencyText))]
+    [NotifyPropertyChangedFor(nameof(HasBloomInfo))]
+    [NotifyPropertyChangedFor(nameof(HasBloomFruit))]
+    [NotifyPropertyChangedFor(nameof(HasBloomNotes))]
     private Plant? _plant;
 
     public string WinterLocationText =>
         Plant?.WinterCare.CanOverwinterOutdoors == true
             ? AppResources.WinterOutdoorBadge
             : AppResources.WinterIndoorBadge;
+
+    public string BloomTimeText => Plant?.BloomInfo.TimeOfDay switch
+    {
+        BloomTime.Day => AppResources.BloomTimeDay,
+        BloomTime.Night => AppResources.BloomTimeNight,
+        BloomTime.Both => AppResources.BloomTimeBoth,
+        _ => string.Empty
+    };
+
+    public string BloomFrequencyText => Plant?.BloomInfo.Frequency switch
+    {
+        BloomFrequency.Annual => AppResources.BloomFrequencyAnnual,
+        BloomFrequency.Biennial => AppResources.BloomFrequencyBiennial,
+        BloomFrequency.Irregular => AppResources.BloomFrequencyIrregular,
+        BloomFrequency.Once => AppResources.BloomFrequencyOnce,
+        _ => string.Empty
+    };
+
+    public bool HasBloomInfo =>
+        !string.IsNullOrWhiteSpace(Plant?.BloomInfo.PrimaryColor) ||
+        Plant?.BloomInfo.DurationDays.HasValue == true ||
+        Plant?.BloomInfo.TimeOfDay.HasValue == true ||
+        Plant?.BloomInfo.FlowerSizeCm.HasValue == true ||
+        Plant?.BloomInfo.Frequency.HasValue == true ||
+        Plant?.BloomInfo.SelfFertile == true ||
+        !string.IsNullOrWhiteSpace(Plant?.BloomInfo.Fruit) ||
+        !string.IsNullOrWhiteSpace(Plant?.BloomInfo.Notes);
+
+    public bool HasBloomFruit => !string.IsNullOrWhiteSpace(Plant?.BloomInfo.Fruit);
+    public bool HasBloomNotes => !string.IsNullOrWhiteSpace(Plant?.BloomInfo.Notes);
 
     // Care status
     [ObservableProperty] private string _lastWateredText = string.Empty;
@@ -93,6 +128,41 @@ public partial class PlantDetailViewModel(
         LastRepottedText = CareStatusHelper.FormatLast(now);
         (NextRepottingRange, RepottingColor) = CareStatusHelper.ComputeNextDue(
             now, Plant.CareSchedule.RepottingIntervalMonths * 30);
+    }
+
+    [RelayCommand]
+    private async Task AddPhotoAsync()
+    {
+        if (Plant is null) return;
+
+        var takePhoto = AppResources.TakePhotoAction;
+        var pickFromLibrary = AppResources.PickFromLibraryAction;
+        var action = await Shell.Current.DisplayActionSheetAsync(
+            AppResources.AddPhotoTitle, AppResources.Cancel, null, takePhoto, pickFromLibrary);
+
+        FileResult? file = null;
+        if (action == takePhoto)
+            file = await MediaPicker.Default.CapturePhotoAsync();
+        else if (action == pickFromLibrary)
+            file = (await MediaPicker.Default.PickPhotosAsync()).FirstOrDefault();
+
+        if (file is null) return;
+
+        var photosDir = Path.Combine(FileSystem.AppDataDirectory, "photos");
+        Directory.CreateDirectory(photosDir);
+        var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
+        var destPath = Path.Combine(photosDir, $"{Guid.NewGuid()}{ext}");
+
+        await using var src = await file.OpenReadAsync();
+        await using var dest = File.Create(destPath);
+        await src.CopyToAsync(dest);
+
+        var updatedPhotos = Plant.Photos.ToList();
+        updatedPhotos.Add(new PlantPhoto { FilePath = destPath, TakenAt = DateTime.UtcNow });
+        Plant.Photos = updatedPhotos;
+        await repository.UpdateAsync(Plant);
+        Plant = await repository.GetByIdAsync(Plant.Id);
+        await RefreshCareStatusAsync();
     }
 
     [RelayCommand]

@@ -9,6 +9,8 @@ using System.Collections.ObjectModel;
 namespace Kaktushaus.ViewModels;
 
 public record LocationOption(Guid? Id, string Name);
+public record BloomTimeOption(BloomTime? Value, string Label);
+public record BloomFrequencyOption(BloomFrequency? Value, string Label);
 
 [QueryProperty(nameof(Plant), "Plant")]
 public partial class EditPlantViewModel(
@@ -39,6 +41,33 @@ public partial class EditPlantViewModel(
     [ObservableProperty] private string? _price;
     [ObservableProperty] private string? _currency;
     [ObservableProperty] private LocationOption? _selectedLocationOption;
+
+    // Bloom fields
+    [ObservableProperty] private string? _bloomPrimaryColor;
+    [ObservableProperty] private string? _bloomDurationDays;
+    [ObservableProperty] private BloomTimeOption? _selectedBloomTime;
+    [ObservableProperty] private string? _bloomFlowerSizeCm;
+    [ObservableProperty] private BloomFrequencyOption? _selectedBloomFrequency;
+    [ObservableProperty] private bool _bloomSelfFertile;
+    [ObservableProperty] private string? _bloomFruit;
+    [ObservableProperty] private string? _bloomNotes;
+
+    public List<BloomTimeOption> BloomTimeOptions { get; } =
+    [
+        new(null, AppResources.PickerNotSet),
+        new(BloomTime.Day, AppResources.BloomTimeDay),
+        new(BloomTime.Night, AppResources.BloomTimeNight),
+        new(BloomTime.Both, AppResources.BloomTimeBoth),
+    ];
+
+    public List<BloomFrequencyOption> BloomFrequencyOptions { get; } =
+    [
+        new(null, AppResources.PickerNotSet),
+        new(BloomFrequency.Annual, AppResources.BloomFrequencyAnnual),
+        new(BloomFrequency.Biennial, AppResources.BloomFrequencyBiennial),
+        new(BloomFrequency.Irregular, AppResources.BloomFrequencyIrregular),
+        new(BloomFrequency.Once, AppResources.BloomFrequencyOnce),
+    ];
 
     public ObservableCollection<PlantPhoto> Photos { get; } = [];
     public ObservableCollection<LocationOption> LocationOptions { get; } = [];
@@ -76,6 +105,15 @@ public partial class EditPlantViewModel(
         AcquisitionSource = value.AcquisitionInfo.Source;
         Price = value.AcquisitionInfo.Price?.ToString();
         Currency = value.AcquisitionInfo.Currency;
+
+        BloomPrimaryColor = value.BloomInfo.PrimaryColor;
+        BloomDurationDays = value.BloomInfo.DurationDays?.ToString();
+        SelectedBloomTime = BloomTimeOptions.FirstOrDefault(o => o.Value == value.BloomInfo.TimeOfDay);
+        BloomFlowerSizeCm = value.BloomInfo.FlowerSizeCm?.ToString();
+        SelectedBloomFrequency = BloomFrequencyOptions.FirstOrDefault(o => o.Value == value.BloomInfo.Frequency);
+        BloomSelfFertile = value.BloomInfo.SelfFertile;
+        BloomFruit = value.BloomInfo.Fruit;
+        BloomNotes = value.BloomInfo.Notes;
 
         Photos.Clear();
         foreach (var p in value.Photos)
@@ -143,6 +181,17 @@ public partial class EditPlantViewModel(
             Source = AcquisitionSource,
             Price = decimal.TryParse(Price, out var p) ? p : null,
             Currency = Currency,
+        };
+        plant.BloomInfo = new BloomInfo
+        {
+            PrimaryColor = BloomPrimaryColor,
+            DurationDays = int.TryParse(BloomDurationDays, out var bd) ? bd : null,
+            TimeOfDay = SelectedBloomTime?.Value,
+            FlowerSizeCm = double.TryParse(BloomFlowerSizeCm, out var bfs) ? bfs : null,
+            Frequency = SelectedBloomFrequency?.Value,
+            SelfFertile = BloomSelfFertile,
+            Fruit = BloomFruit,
+            Notes = BloomNotes,
         };
         plant.Photos = [..Photos];
 

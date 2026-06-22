@@ -92,6 +92,17 @@ public class PlantRepository(DatabaseContext db) : IPlantRepository
             Price = e.Price,
             Currency = e.Currency,
         },
+        BloomInfo = new BloomInfo
+        {
+            PrimaryColor = e.BloomPrimaryColor,
+            DurationDays = e.BloomDurationDays,
+            TimeOfDay = e.BloomTimeOfDay.HasValue ? (BloomTime)e.BloomTimeOfDay.Value : null,
+            FlowerSizeCm = e.BloomFlowerSizeCm,
+            Frequency = e.BloomFrequency.HasValue ? (BloomFrequency)e.BloomFrequency.Value : null,
+            SelfFertile = e.BloomSelfFertile,
+            Fruit = e.BloomFruit,
+            Notes = e.BloomNotes,
+        },
         Photos = [..photos.Select(p => new PlantPhoto
         {
             Id = Guid.Parse(p.Id),
@@ -120,6 +131,14 @@ public class PlantRepository(DatabaseContext db) : IPlantRepository
         AcquisitionSource = p.AcquisitionInfo.Source,
         Price = p.AcquisitionInfo.Price,
         Currency = p.AcquisitionInfo.Currency,
+        BloomPrimaryColor = p.BloomInfo.PrimaryColor,
+        BloomDurationDays = p.BloomInfo.DurationDays,
+        BloomTimeOfDay = p.BloomInfo.TimeOfDay.HasValue ? (int)p.BloomInfo.TimeOfDay.Value : null,
+        BloomFlowerSizeCm = p.BloomInfo.FlowerSizeCm,
+        BloomFrequency = p.BloomInfo.Frequency.HasValue ? (int)p.BloomInfo.Frequency.Value : null,
+        BloomSelfFertile = p.BloomInfo.SelfFertile,
+        BloomFruit = p.BloomInfo.Fruit,
+        BloomNotes = p.BloomInfo.Notes,
     };
 
     private static PlantPhotoEntity MapPhotoToEntity(PlantPhoto p, Guid plantId) => new()

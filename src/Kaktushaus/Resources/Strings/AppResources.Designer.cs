@@ -124,5 +124,26 @@ namespace Kaktushaus.Resources.Strings
         public static string OK => Get(nameof(OK));
         public static string DeletePlantTitle => Get(nameof(DeletePlantTitle));
         public static string DeleteConfirmation => Get(nameof(DeleteConfirmation));
+
+        // Bloom / Flowers
+        public static string SectionBloom => Get(nameof(SectionBloom));
+        public static string BloomPrimaryColorLabel => Get(nameof(BloomPrimaryColorLabel));
+        public static string BloomDurationLabel => Get(nameof(BloomDurationLabel));
+        public static string BloomTimeLabel => Get(nameof(BloomTimeLabel));
+        public static string BloomFlowerSizeLabel => Get(nameof(BloomFlowerSizeLabel));
+        public static string BloomFrequencyLabel => Get(nameof(BloomFrequencyLabel));
+        public static string BloomSelfFertileLabel => Get(nameof(BloomSelfFertileLabel));
+        public static string BloomFruitLabel => Get(nameof(BloomFruitLabel));
+        public static string BloomNotesLabel => Get(nameof(BloomNotesLabel));
+        public static string PlaceholderBloomColor => Get(nameof(PlaceholderBloomColor));
+        public static string PlaceholderBloomFruit => Get(nameof(PlaceholderBloomFruit));
+        public static string BloomTimeDay => Get(nameof(BloomTimeDay));
+        public static string BloomTimeNight => Get(nameof(BloomTimeNight));
+        public static string BloomTimeBoth => Get(nameof(BloomTimeBoth));
+        public static string BloomFrequencyAnnual => Get(nameof(BloomFrequencyAnnual));
+        public static string BloomFrequencyBiennial => Get(nameof(BloomFrequencyBiennial));
+        public static string BloomFrequencyIrregular => Get(nameof(BloomFrequencyIrregular));
+        public static string BloomFrequencyOnce => Get(nameof(BloomFrequencyOnce));
+        public static string PickerNotSet => Get(nameof(PickerNotSet));
     }
 }

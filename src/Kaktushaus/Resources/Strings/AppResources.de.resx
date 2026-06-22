@@ -103,4 +103,25 @@
   <data name="OK" xml:space="preserve"><value>OK</value></data>
   <data name="DeletePlantTitle" xml:space="preserve"><value>Pflanze löschen</value></data>
   <data name="DeleteConfirmation" xml:space="preserve"><value>{0} aus deiner Sammlung entfernen?</value></data>
+
+  <!-- Blüte -->
+  <data name="SectionBloom" xml:space="preserve"><value>Blüte</value></data>
+  <data name="BloomPrimaryColorLabel" xml:space="preserve"><value>Farbe</value></data>
+  <data name="BloomDurationLabel" xml:space="preserve"><value>Blütedauer (Tage)</value></data>
+  <data name="BloomTimeLabel" xml:space="preserve"><value>Blütezeit</value></data>
+  <data name="BloomFlowerSizeLabel" xml:space="preserve"><value>Blütengröße (cm)</value></data>
+  <data name="BloomFrequencyLabel" xml:space="preserve"><value>Häufigkeit</value></data>
+  <data name="BloomSelfFertileLabel" xml:space="preserve"><value>Selbstbestäubend</value></data>
+  <data name="BloomFruitLabel" xml:space="preserve"><value>Frucht</value></data>
+  <data name="BloomNotesLabel" xml:space="preserve"><value>Notizen (Duft, Besonderheiten…)</value></data>
+  <data name="PlaceholderBloomColor" xml:space="preserve"><value>z. B. Rosa, Gelbweiß</value></data>
+  <data name="PlaceholderBloomFruit" xml:space="preserve"><value>z. B. Essbare rote Beeren, keine</value></data>
+  <data name="BloomTimeDay" xml:space="preserve"><value>Tagsüber</value></data>
+  <data name="BloomTimeNight" xml:space="preserve"><value>Nachts</value></data>
+  <data name="BloomTimeBoth" xml:space="preserve"><value>Tag &amp; Nacht</value></data>
+  <data name="BloomFrequencyAnnual" xml:space="preserve"><value>Jährlich</value></data>
+  <data name="BloomFrequencyBiennial" xml:space="preserve"><value>Zweijährlich</value></data>
+  <data name="BloomFrequencyIrregular" xml:space="preserve"><value>Unregelmäßig</value></data>
+  <data name="BloomFrequencyOnce" xml:space="preserve"><value>Einmalig (im Leben)</value></data>
+  <data name="PickerNotSet" xml:space="preserve"><value>— nicht angegeben —</value></data>
 </root>

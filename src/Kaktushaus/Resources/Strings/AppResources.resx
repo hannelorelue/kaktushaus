@@ -103,4 +103,25 @@
   <data name="OK" xml:space="preserve"><value>OK</value></data>
   <data name="DeletePlantTitle" xml:space="preserve"><value>Delete plant</value></data>
   <data name="DeleteConfirmation" xml:space="preserve"><value>Remove {0} from your collection?</value></data>
+
+  <!-- Bloom / Flowers -->
+  <data name="SectionBloom" xml:space="preserve"><value>Bloom</value></data>
+  <data name="BloomPrimaryColorLabel" xml:space="preserve"><value>Color</value></data>
+  <data name="BloomDurationLabel" xml:space="preserve"><value>Duration (days)</value></data>
+  <data name="BloomTimeLabel" xml:space="preserve"><value>Bloom time</value></data>
+  <data name="BloomFlowerSizeLabel" xml:space="preserve"><value>Flower size (cm)</value></data>
+  <data name="BloomFrequencyLabel" xml:space="preserve"><value>Frequency</value></data>
+  <data name="BloomSelfFertileLabel" xml:space="preserve"><value>Self-fertile</value></data>
+  <data name="BloomFruitLabel" xml:space="preserve"><value>Fruit</value></data>
+  <data name="BloomNotesLabel" xml:space="preserve"><value>Notes (smell, special traits…)</value></data>
+  <data name="PlaceholderBloomColor" xml:space="preserve"><value>e.g. Pink, Yellow-white</value></data>
+  <data name="PlaceholderBloomFruit" xml:space="preserve"><value>e.g. Edible red berries, none</value></data>
+  <data name="BloomTimeDay" xml:space="preserve"><value>Day</value></data>
+  <data name="BloomTimeNight" xml:space="preserve"><value>Night</value></data>
+  <data name="BloomTimeBoth" xml:space="preserve"><value>Day &amp; Night</value></data>
+  <data name="BloomFrequencyAnnual" xml:space="preserve"><value>Annual</value></data>
+  <data name="BloomFrequencyBiennial" xml:space="preserve"><value>Biennial</value></data>
+  <data name="BloomFrequencyIrregular" xml:space="preserve"><value>Irregular</value></data>
+  <data name="BloomFrequencyOnce" xml:space="preserve"><value>Once in a lifetime</value></data>
+  <data name="PickerNotSet" xml:space="preserve"><value>— not set —</value></data>
 </root>

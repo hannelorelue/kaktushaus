@@ -28,4 +28,14 @@ public class PlantEntity
     public string? AcquisitionSource { get; set; }
     public decimal? Price { get; set; }
     public string? Currency { get; set; }
+
+    // BloomInfo (inlined)
+    public string? BloomPrimaryColor { get; set; }
+    public int? BloomDurationDays { get; set; }
+    public int? BloomTimeOfDay { get; set; }
+    public double? BloomFlowerSizeCm { get; set; }
+    public int? BloomFrequency { get; set; }
+    public bool BloomSelfFertile { get; set; }
+    public string? BloomFruit { get; set; }
+    public string? BloomNotes { get; set; }
 }

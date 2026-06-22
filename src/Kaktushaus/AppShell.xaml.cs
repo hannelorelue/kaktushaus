@@ -10,5 +10,17 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(nameof(PlantDetailPage), typeof(PlantDetailPage));
         Routing.RegisterRoute(nameof(EditPlantPage), typeof(EditPlantPage));
         Routing.RegisterRoute(nameof(LocationDetailPage), typeof(LocationDetailPage));
+
+        Navigating += OnShellNavigating;
+    }
+
+    private async void OnShellNavigating(object? sender, ShellNavigatingEventArgs e)
+    {
+        if (e.Source == ShellNavigationSource.ShellSectionChanged)
+        {
+            var deferral = e.GetDeferral();
+            await CurrentPage.Navigation.PopToRootAsync(animated: false);
+            deferral.Complete();
+        }
     }
 }

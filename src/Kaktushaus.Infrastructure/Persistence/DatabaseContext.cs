@@ -45,6 +45,31 @@ public class DatabaseContext
         if (!plantCols.Contains("LocationId"))
             await _connection.ExecuteAsync(
                 "ALTER TABLE Plants ADD COLUMN LocationId TEXT");
+
+        if (!plantCols.Contains("BloomPrimaryColor"))
+            await _connection.ExecuteAsync(
+                "ALTER TABLE Plants ADD COLUMN BloomPrimaryColor TEXT");
+        if (!plantCols.Contains("BloomDurationDays"))
+            await _connection.ExecuteAsync(
+                "ALTER TABLE Plants ADD COLUMN BloomDurationDays INTEGER");
+        if (!plantCols.Contains("BloomTimeOfDay"))
+            await _connection.ExecuteAsync(
+                "ALTER TABLE Plants ADD COLUMN BloomTimeOfDay INTEGER");
+        if (!plantCols.Contains("BloomFlowerSizeCm"))
+            await _connection.ExecuteAsync(
+                "ALTER TABLE Plants ADD COLUMN BloomFlowerSizeCm REAL");
+        if (!plantCols.Contains("BloomFrequency"))
+            await _connection.ExecuteAsync(
+                "ALTER TABLE Plants ADD COLUMN BloomFrequency INTEGER");
+        if (!plantCols.Contains("BloomSelfFertile"))
+            await _connection.ExecuteAsync(
+                "ALTER TABLE Plants ADD COLUMN BloomSelfFertile INTEGER NOT NULL DEFAULT 0");
+        if (!plantCols.Contains("BloomFruit"))
+            await _connection.ExecuteAsync(
+                "ALTER TABLE Plants ADD COLUMN BloomFruit TEXT");
+        if (!plantCols.Contains("BloomNotes"))
+            await _connection.ExecuteAsync(
+                "ALTER TABLE Plants ADD COLUMN BloomNotes TEXT");
     }
 
     private class PragmaColumn

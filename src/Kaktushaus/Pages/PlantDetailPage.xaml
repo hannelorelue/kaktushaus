@@ -32,6 +32,19 @@
                     <Label Text="{Binding Plant.LatinName}"
                            FontSize="15" FontAttributes="Italic" TextColor="#CCFFFFFF" />
                 </VerticalStackLayout>
+                <Button
+                    HorizontalOptions="End" VerticalOptions="Start"
+                    Margin="0,12,12,0"
+                    WidthRequest="44" HeightRequest="44"
+                    CornerRadius="22"
+                    Text="+"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    BackgroundColor="#80000000"
+                    TextColor="White"
+                    Padding="0"
+                    Command="{Binding AddPhotoCommand}"
+                    SemanticProperties.Description="{x:Static strings:AppResources.AddPhoto}" />
             </Grid>
 
             <VerticalStackLayout Padding="16" Spacing="24">
@@ -129,6 +142,73 @@
                             </FormattedString>
                         </Label.FormattedText>
                     </Label>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="8" IsVisible="{Binding HasBloomInfo}">
+                    <Label Text="{x:Static strings:AppResources.SectionBloom}"
+                           FontSize="17" FontAttributes="Bold" />
+
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="8" RowSpacing="6">
+                        <!-- Color -->
+                        <Label Grid.Row="0" Grid.Column="0"
+                               Text="{x:Static strings:AppResources.BloomPrimaryColorLabel}"
+                               FontSize="12" TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                        <Label Grid.Row="0" Grid.Column="1"
+                               Text="{Binding Plant.BloomInfo.PrimaryColor}" FontSize="14" />
+
+                        <!-- Duration -->
+                        <Label Grid.Row="1" Grid.Column="0"
+                               Text="{x:Static strings:AppResources.BloomDurationLabel}"
+                               FontSize="12" TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                        <Label Grid.Row="1" Grid.Column="1"
+                               Text="{Binding Plant.BloomInfo.DurationDays}" FontSize="14" />
+
+                        <!-- Bloom time -->
+                        <Label Grid.Row="2" Grid.Column="0"
+                               Text="{x:Static strings:AppResources.BloomTimeLabel}"
+                               FontSize="12" TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                        <Label Grid.Row="2" Grid.Column="1"
+                               Text="{Binding BloomTimeText}" FontSize="14" />
+
+                        <!-- Flower size -->
+                        <Label Grid.Row="3" Grid.Column="0"
+                               Text="{x:Static strings:AppResources.BloomFlowerSizeLabel}"
+                               FontSize="12" TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                        <Label Grid.Row="3" Grid.Column="1"
+                               Text="{Binding Plant.BloomInfo.FlowerSizeCm}" FontSize="14" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="6">
+                        <!-- Frequency -->
+                        <Label Grid.Row="0" Grid.Column="0"
+                               Text="{x:Static strings:AppResources.BloomFrequencyLabel}"
+                               FontSize="12" TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                        <Label Grid.Row="0" Grid.Column="1"
+                               Text="{Binding BloomFrequencyText}" FontSize="14" />
+
+                        <!-- Self-fertile badge (only shown when true) -->
+                        <Label Grid.Row="1" Grid.Column="0"
+                               Text="{x:Static strings:AppResources.BloomSelfFertileLabel}"
+                               IsVisible="{Binding Plant.BloomInfo.SelfFertile}"
+                               FontSize="12" TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+                        <Label Grid.Row="1" Grid.Column="1"
+                               Text="✓" FontSize="14"
+                               IsVisible="{Binding Plant.BloomInfo.SelfFertile}" />
+                    </Grid>
+
+                    <Label FontSize="14" IsVisible="{Binding HasBloomFruit}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="{x:Static strings:AppResources.BloomFruitLabel}" />
+                                <Span Text=": " />
+                                <Span Text="{Binding Plant.BloomInfo.Fruit}" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Label Text="{Binding Plant.BloomInfo.Notes}"
+                           FontSize="13"
+                           TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}"
+                           IsVisible="{Binding HasBloomNotes}" />
                 </VerticalStackLayout>
 
                 <VerticalStackLayout Spacing="8">
