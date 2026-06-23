@@ -12,6 +12,13 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(nameof(LocationDetailPage), typeof(LocationDetailPage));
 
         Navigating += OnShellNavigating;
+        Navigated += OnFirstNavigated;
+    }
+
+    private void OnFirstNavigated(object? sender, ShellNavigatedEventArgs e)
+    {
+        Navigated -= OnFirstNavigated;
+        DeepLinkHandler.ProcessPending();
     }
 
     private async void OnShellNavigating(object? sender, ShellNavigatingEventArgs e)

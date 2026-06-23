@@ -104,6 +104,12 @@
   <data name="DeletePlantTitle" xml:space="preserve"><value>Pflanze löschen</value></data>
   <data name="DeleteConfirmation" xml:space="preserve"><value>{0} aus deiner Sammlung entfernen?</value></data>
 
+  <!-- ShortId -->
+  <data name="ShortIdLabel" xml:space="preserve"><value>Pflanzen-ID</value></data>
+  <data name="ShortIdPlaceholder" xml:space="preserve"><value>z. B. opu-0010</value></data>
+  <data name="ShortIdFormatError" xml:space="preserve"><value>3–20 Zeichen: Kleinbuchstaben, Ziffern oder Bindestriche (keine Leerzeichen).</value></data>
+  <data name="ShortIdDuplicateError" xml:space="preserve"><value>Diese ID wird bereits von einer anderen Pflanze verwendet.</value></data>
+
   <!-- Blüte -->
   <data name="SectionBloom" xml:space="preserve"><value>Blüte</value></data>
   <data name="BloomPrimaryColorLabel" xml:space="preserve"><value>Farbe</value></data>

@@ -10,4 +10,6 @@ public interface IPlantRepository
     Task UpdateAsync(Plant plant);
     Task DeleteAsync(Guid id);
     Task<IEnumerable<Plant>> GetByLocationAsync(Guid? locationId);
+    Task<Plant?> GetByShortIdAsync(string shortId);
+    Task<IEnumerable<string>> GetAllShortIdsAsync();
 }

@@ -104,6 +104,12 @@
   <data name="DeletePlantTitle" xml:space="preserve"><value>Delete plant</value></data>
   <data name="DeleteConfirmation" xml:space="preserve"><value>Remove {0} from your collection?</value></data>
 
+  <!-- ShortId -->
+  <data name="ShortIdLabel" xml:space="preserve"><value>Plant ID</value></data>
+  <data name="ShortIdPlaceholder" xml:space="preserve"><value>e.g. opu-0010</value></data>
+  <data name="ShortIdFormatError" xml:space="preserve"><value>Use 3–20 lowercase letters, digits or hyphens (no spaces).</value></data>
+  <data name="ShortIdDuplicateError" xml:space="preserve"><value>This ID is already in use by another plant.</value></data>
+
   <!-- Bloom / Flowers -->
   <data name="SectionBloom" xml:space="preserve"><value>Bloom</value></data>
   <data name="BloomPrimaryColorLabel" xml:space="preserve"><value>Color</value></data>

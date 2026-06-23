@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Kaktushaus.Application.Helpers;
 using Kaktushaus.Application.Interfaces;
 using Kaktushaus.Application.UseCases;
 using Kaktushaus.Domain.Models;
@@ -16,7 +17,8 @@ public record BloomFrequencyOption(BloomFrequency? Value, string Label);
 public partial class EditPlantViewModel(
     AddPlantUseCase addUseCase,
     UpdatePlantUseCase updateUseCase,
-    ILocationRepository locationRepo) : ObservableObject
+    ILocationRepository locationRepo,
+    IPlantRepository plantRepo) : ObservableObject
 {
     private Plant? _originalPlant;
 
@@ -27,6 +29,12 @@ public partial class EditPlantViewModel(
     public string Title => _originalPlant is null ? AppResources.TitleAddPlant : AppResources.TitleEditPlant;
 
     // Form fields
+    [ObservableProperty] private string _shortId = string.Empty;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasShortIdError))]
+    private string? _shortIdError;
+    public bool HasShortIdError => !string.IsNullOrEmpty(ShortIdError);
+
     [ObservableProperty] private string _commonName = string.Empty;
     [ObservableProperty] private string _latinName = string.Empty;
     [ObservableProperty] private int _wateringIntervalDays;
@@ -87,11 +95,27 @@ public partial class EditPlantViewModel(
                                  ?? LocationOptions[0];
     }
 
+    partial void OnShortIdChanged(string value)
+    {
+        var lower = value.ToLower();
+        if (lower != value) ShortId = lower;
+        ShortIdError = null;
+    }
+
+    [RelayCommand]
+    private async Task RegenerateShortIdAsync()
+    {
+        var existingIds = await plantRepo.GetAllShortIdsAsync();
+        var filtered = existingIds.Where(id => id != (_originalPlant?.ShortId ?? string.Empty));
+        ShortId = ShortIdGenerator.Generate(LatinName, filtered);
+    }
+
     partial void OnPlantChanged(Plant? value)
     {
         if (value is null) return;
         _originalPlant = value;
 
+        ShortId = value.ShortId;
         CommonName = value.CommonName;
         LatinName = value.LatinName;
         WateringIntervalDays = value.CareSchedule.WateringIntervalDays;
@@ -157,7 +181,27 @@ public partial class EditPlantViewModel(
             return;
         }
 
+        // Validate ShortId if the user provided one; otherwise let the use case auto-generate
+        var trimmedId = ShortId.Trim();
+        if (!string.IsNullOrEmpty(trimmedId))
+        {
+            if (!ShortIdGenerator.IsValid(trimmedId))
+            {
+                ShortIdError = AppResources.ShortIdFormatError;
+                return;
+            }
+            var existingIds = await plantRepo.GetAllShortIdsAsync();
+            var ownId = _originalPlant?.ShortId ?? string.Empty;
+            if (existingIds.Any(id => id == trimmedId && id != ownId))
+            {
+                ShortIdError = AppResources.ShortIdDuplicateError;
+                return;
+            }
+        }
+        ShortIdError = null;
+
         var plant = _originalPlant ?? new Plant();
+        plant.ShortId = trimmedId;
 
         plant.CommonName = CommonName.Trim();
         plant.LatinName = LatinName.Trim();

@@ -46,6 +46,10 @@ public class DatabaseContext
             await _connection.ExecuteAsync(
                 "ALTER TABLE Plants ADD COLUMN LocationId TEXT");
 
+        if (!plantCols.Contains("ShortId"))
+            await _connection.ExecuteAsync(
+                "ALTER TABLE Plants ADD COLUMN ShortId TEXT");
+
         if (!plantCols.Contains("BloomPrimaryColor"))
             await _connection.ExecuteAsync(
                 "ALTER TABLE Plants ADD COLUMN BloomPrimaryColor TEXT");

@@ -3,6 +3,7 @@ namespace Kaktushaus.Domain.Models;
 public class Plant
 {
     public Guid Id { get; set; } = Guid.NewGuid();
+    public string ShortId { get; set; } = string.Empty;
     public string CommonName { get; set; } = string.Empty;
     public string LatinName { get; set; } = string.Empty;
     public Guid? LocationId { get; set; }

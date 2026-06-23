@@ -125,6 +125,12 @@ namespace Kaktushaus.Resources.Strings
         public static string DeletePlantTitle => Get(nameof(DeletePlantTitle));
         public static string DeleteConfirmation => Get(nameof(DeleteConfirmation));
 
+        // ShortId
+        public static string ShortIdLabel => Get(nameof(ShortIdLabel));
+        public static string ShortIdPlaceholder => Get(nameof(ShortIdPlaceholder));
+        public static string ShortIdFormatError => Get(nameof(ShortIdFormatError));
+        public static string ShortIdDuplicateError => Get(nameof(ShortIdDuplicateError));
+
         // Bloom / Flowers
         public static string SectionBloom => Get(nameof(SectionBloom));
         public static string BloomPrimaryColorLabel => Get(nameof(BloomPrimaryColorLabel));

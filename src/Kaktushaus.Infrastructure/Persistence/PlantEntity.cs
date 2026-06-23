@@ -7,6 +7,8 @@ public class PlantEntity
 {
     [PrimaryKey]
     public string Id { get; set; } = string.Empty;
+    [Indexed]
+    public string? ShortId { get; set; }
     public string? LocationId { get; set; }
     public string CommonName { get; set; } = string.Empty;
     public string LatinName { get; set; } = string.Empty;

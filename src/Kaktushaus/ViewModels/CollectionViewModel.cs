@@ -54,7 +54,8 @@ public partial class CollectionViewModel(IPlantRepository repository) : Observab
             ? _allPlants
             : _allPlants.Where(p =>
                 p.CommonName.Contains(query, StringComparison.OrdinalIgnoreCase) ||
-                p.LatinName.Contains(query, StringComparison.OrdinalIgnoreCase));
+                p.LatinName.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+                p.ShortId.StartsWith(query, StringComparison.OrdinalIgnoreCase));
 
         foreach (var plant in results)
             FilteredPlants.Add(plant);

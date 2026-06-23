@@ -65,9 +65,33 @@ public class PlantRepository(DatabaseContext db) : IPlantRepository
         return entities.Select(e => MapToDomain(e, allPhotos.Where(p => p.PlantId == e.Id)));
     }
 
+    public async Task<Plant?> GetByShortIdAsync(string shortId)
+    {
+        var conn = await db.GetConnectionAsync();
+        var entity = await conn.Table<PlantEntity>()
+            .Where(e => e.ShortId == shortId)
+            .FirstOrDefaultAsync();
+        if (entity is null) return null;
+        var idStr = entity.Id;
+        var photos = await conn.Table<PlantPhotoEntity>()
+            .Where(p => p.PlantId == idStr)
+            .ToListAsync();
+        return MapToDomain(entity, photos);
+    }
+
+    public async Task<IEnumerable<string>> GetAllShortIdsAsync()
+    {
+        var conn = await db.GetConnectionAsync();
+        var entities = await conn.Table<PlantEntity>().ToListAsync();
+        return entities
+            .Where(e => !string.IsNullOrWhiteSpace(e.ShortId))
+            .Select(e => e.ShortId!);
+    }
+
     private static Plant MapToDomain(PlantEntity e, IEnumerable<PlantPhotoEntity> photos) => new()
     {
         Id = Guid.Parse(e.Id),
+        ShortId = e.ShortId ?? string.Empty,
         LocationId = e.LocationId is null ? null : Guid.Parse(e.LocationId),
         CommonName = e.CommonName,
         LatinName = e.LatinName,
@@ -116,6 +140,7 @@ public class PlantRepository(DatabaseContext db) : IPlantRepository
     private static PlantEntity MapToEntity(Plant p) => new()
     {
         Id = p.Id.ToString(),
+        ShortId = string.IsNullOrWhiteSpace(p.ShortId) ? null : p.ShortId,
         LocationId = p.LocationId?.ToString(),
         CommonName = p.CommonName,
         LatinName = p.LatinName,
