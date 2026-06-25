@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Kaktushaus.Pages.LabelPreviewPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Kaktushaus.ViewModels"
+    xmlns:strings="clr-namespace:Kaktushaus.Resources.Strings"
+    x:DataType="vm:LabelPreviewViewModel"
+    Title="{x:Static strings:AppResources.PageTitleLabel}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="16">
+
+            <!-- Label preview -->
+            <Border
+                x:Name="LabelBorder"
+                WidthRequest="{Binding LabelDisplayWidth}"
+                HeightRequest="{Binding LabelDisplayHeight}"
+                HorizontalOptions="Center"
+                BackgroundColor="White"
+                Stroke="#CCCCCC"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 4">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Opacity="0.15" Radius="8" Offset="0,3"/>
+                </Border.Shadow>
+
+                <Grid ColumnDefinitions="Auto,*" Padding="5">
+                    <!-- QR code -->
+                    <BarcodeGeneratorView
+                        Grid.Column="0"
+                        WidthRequest="{Binding QrSizeDp}"
+                        HeightRequest="{Binding QrSizeDp}"
+                        Format="QrCode"
+                        Value="{Binding QrContent}"
+                        ForegroundColor="Black"
+                        BackgroundColor="White"
+                        VerticalOptions="Center"
+                        Margin="0,0,4,0" />
+
+                    <!-- Text column -->
+                    <VerticalStackLayout
+                        Grid.Column="1"
+                        VerticalOptions="Center"
+                        Spacing="1"
+                        Padding="2,0,2,0">
+
+                        <!-- Common name -->
+                        <Label
+                            Text="{Binding Plant.CommonName}"
+                            FontSize="{Binding NameFontSize}"
+                            FontAttributes="Bold"
+                            TextColor="Black"
+                            LineBreakMode="TailTruncation" />
+
+                        <!-- Short ID (monospace) -->
+                        <Label
+                            Text="{Binding Plant.ShortId}"
+                            FontFamily="Courier New"
+                            FontSize="{Binding IdFontSize}"
+                            TextColor="#444444"
+                            IsVisible="{Binding HasShortId}" />
+
+                        <!-- Latin name (optional) -->
+                        <Label
+                            Text="{Binding Plant.LatinName}"
+                            FontSize="{Binding DetailFontSize}"
+                            FontAttributes="Italic"
+                            TextColor="#666666"
+                            LineBreakMode="TailTruncation"
+                            IsVisible="{Binding ShowLatinName}" />
+
+                        <!-- Extras row: winter icons + bloom color + min temp -->
+                        <HorizontalStackLayout Spacing="3">
+                            <Image
+                                Source="label_snowflake.svg"
+                                WidthRequest="{Binding DetailFontSize}"
+                                HeightRequest="{Binding DetailFontSize}"
+                                IsVisible="{Binding ShowWinterOutdoor}" />
+                            <Image
+                                Source="label_house.svg"
+                                WidthRequest="{Binding DetailFontSize}"
+                                HeightRequest="{Binding DetailFontSize}"
+                                IsVisible="{Binding ShowWinterIndoor}" />
+                            <Label
+                                Text="{Binding WinterTempText}"
+                                FontSize="{Binding DetailFontSize}"
+                                TextColor="#333333"
+                                IsVisible="{Binding ShowWinterTemp}" />
+                            <Label
+                                Text="{Binding Plant.BloomInfo.PrimaryColor}"
+                                FontSize="{Binding DetailFontSize}"
+                                TextColor="#555555"
+                                IsVisible="{Binding ShowBloomColorValue}" />
+                        </HorizontalStackLayout>
+
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Label size picker -->
+            <VerticalStackLayout Spacing="6">
+                <Label
+                    Text="{x:Static strings:AppResources.LabelSectionSize}"
+                    FontSize="15"
+                    FontAttributes="Bold" />
+                <Picker
+                    ItemsSource="{Binding Presets}"
+                    ItemDisplayBinding="{Binding Name}"
+                    SelectedItem="{Binding SelectedPreset}" />
+            </VerticalStackLayout>
+
+            <!-- Options toggles -->
+            <VerticalStackLayout Spacing="6">
+                <Label
+                    Text="{x:Static strings:AppResources.LabelSectionOptions}"
+                    FontSize="15"
+                    FontAttributes="Bold" />
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label
+                        Grid.Column="0"
+                        Text="{x:Static strings:AppResources.LabelShowLatinName}"
+                        FontSize="14"
+                        VerticalOptions="Center" />
+                    <Switch Grid.Column="1" IsToggled="{Binding ShowLatinName}" />
+                </Grid>
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label
+                        Grid.Column="0"
+                        Text="{x:Static strings:AppResources.LabelShowBloomColor}"
+                        FontSize="14"
+                        VerticalOptions="Center" />
+                    <Switch Grid.Column="1" IsToggled="{Binding ShowBloomColor}" />
+                </Grid>
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label
+                        Grid.Column="0"
+                        Text="{x:Static strings:AppResources.LabelShowWinterCare}"
+                        FontSize="14"
+                        VerticalOptions="Center" />
+                    <Switch Grid.Column="1" IsToggled="{Binding ShowWinterCare}" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <!-- Share / print button -->
+            <Button
+                Text="{x:Static strings:AppResources.ShareLabel}"
+                Clicked="OnShareClicked"
+                Margin="0,4,0,16" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

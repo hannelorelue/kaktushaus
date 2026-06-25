@@ -130,4 +130,14 @@
   <data name="BloomFrequencyIrregular" xml:space="preserve"><value>Unregelmäßig</value></data>
   <data name="BloomFrequencyOnce" xml:space="preserve"><value>Einmalig (im Leben)</value></data>
   <data name="PickerNotSet" xml:space="preserve"><value>— nicht angegeben —</value></data>
+
+  <!-- Etikettfunktion -->
+  <data name="PageTitleLabel" xml:space="preserve"><value>Etikett</value></data>
+  <data name="LabelButton" xml:space="preserve"><value>Etikett</value></data>
+  <data name="LabelSectionSize" xml:space="preserve"><value>Etikettgröße</value></data>
+  <data name="LabelSectionOptions" xml:space="preserve"><value>Optionen</value></data>
+  <data name="LabelShowLatinName" xml:space="preserve"><value>Lateinischer Name</value></data>
+  <data name="LabelShowBloomColor" xml:space="preserve"><value>Blütenfarbe</value></data>
+  <data name="LabelShowWinterCare" xml:space="preserve"><value>Überwinterungssymbol</value></data>
+  <data name="ShareLabel" xml:space="preserve"><value>Teilen / Drucken</value></data>
 </root>

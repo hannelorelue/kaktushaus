@@ -151,5 +151,15 @@ namespace Kaktushaus.Resources.Strings
         public static string BloomFrequencyIrregular => Get(nameof(BloomFrequencyIrregular));
         public static string BloomFrequencyOnce => Get(nameof(BloomFrequencyOnce));
         public static string PickerNotSet => Get(nameof(PickerNotSet));
+
+        // Label feature
+        public static string PageTitleLabel => Get(nameof(PageTitleLabel));
+        public static string LabelButton => Get(nameof(LabelButton));
+        public static string LabelSectionSize => Get(nameof(LabelSectionSize));
+        public static string LabelSectionOptions => Get(nameof(LabelSectionOptions));
+        public static string LabelShowLatinName => Get(nameof(LabelShowLatinName));
+        public static string LabelShowBloomColor => Get(nameof(LabelShowBloomColor));
+        public static string LabelShowWinterCare => Get(nameof(LabelShowWinterCare));
+        public static string ShareLabel => Get(nameof(ShareLabel));
     }
 }

@@ -9,6 +9,7 @@
     Title="{Binding Plant.CommonName}">
 
     <ContentPage.ToolbarItems>
+        <ToolbarItem Text="{x:Static strings:AppResources.LabelButton}" Command="{Binding GenerateLabelCommand}" />
         <ToolbarItem Text="{x:Static strings:AppResources.Edit}" Command="{Binding EditCommand}" />
         <ToolbarItem Text="{x:Static strings:AppResources.Delete}" Command="{Binding DeleteCommand}" />
     </ContentPage.ToolbarItems>

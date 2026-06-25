@@ -10,6 +10,7 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(nameof(PlantDetailPage), typeof(PlantDetailPage));
         Routing.RegisterRoute(nameof(EditPlantPage), typeof(EditPlantPage));
         Routing.RegisterRoute(nameof(LocationDetailPage), typeof(LocationDetailPage));
+        Routing.RegisterRoute(nameof(LabelPreviewPage), typeof(LabelPreviewPage));
 
         Navigating += OnShellNavigating;
         Navigated += OnFirstNavigated;

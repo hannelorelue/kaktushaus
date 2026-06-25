@@ -166,6 +166,16 @@ public partial class PlantDetailViewModel(
     }
 
     [RelayCommand]
+    private async Task GenerateLabelAsync()
+    {
+        if (Plant is null) return;
+        await Shell.Current.GoToAsync(nameof(Pages.LabelPreviewPage), new Dictionary<string, object>
+        {
+            { "Plant", Plant }
+        });
+    }
+
+    [RelayCommand]
     private async Task EditAsync()
     {
         if (Plant is null) return;

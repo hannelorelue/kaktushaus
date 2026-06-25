@@ -56,6 +56,7 @@ public static class MauiProgram
         services.AddTransient<EditPlantViewModel>();
         services.AddTransient<LocationsViewModel>();
         services.AddTransient<LocationDetailViewModel>();
+        services.AddTransient<LabelPreviewViewModel>();
 
         // Pages
         services.AddTransient<CollectionPage>();
@@ -64,6 +65,7 @@ public static class MauiProgram
         services.AddTransient<EditPlantPage>();
         services.AddTransient<LocationsPage>();
         services.AddTransient<LocationDetailPage>();
+        services.AddTransient<LabelPreviewPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();
